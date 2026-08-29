@@ -1,0 +1,157 @@
+<!-- Pastel Birthday Journey: standalone HTML shell. Open this file directly or use VS Code Live Server. -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff7fa" />
+  <meta name="description" content="An interactive birthday surprise." />
+  <title>A Birthday Surprise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="app" class="app-shell">
+    <audio id="backgroundAudio" loop preload="metadata"></audio>
+    <audio id="songAudio" preload="metadata"></audio>
+    <button id="muteButton" class="mute-button" type="button" aria-label="Mute sound">🔊</button>
+    <div class="celebration-poppers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="floating-hearts" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div id="gifPopup" class="gif-popup hidden" role="dialog" aria-label="Surprise gif">
+      <div class="gif-popup-inner"><img id="gifPopupImg" alt="Surprise gif" /></div>
+    </div>
+
+    <section class="screen active welcome-screen" data-screen="welcome">
+      <div class="sparkles" aria-hidden="true">✦ ♥ ✦</div>
+      <p class="eyebrow">A tiny birthday adventure anu</p>
+      <h1>Happy birthday anu,<br /><em id="heroName">my love.</em></h1>
+      <p class="lead">I made a little something just for you, to celebrate the way you make my world brighter.</p>
+      <div class="welcome-art" aria-hidden="true">
+        <img id="cakeGif" class="media-gif hidden" alt="Birthday cake gif" />
+        <div class="party-arch"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="cake-art mini-cake" id="welcomeCakeFallback"><div class="candles"><i></i><i></i><i></i><i></i><i></i></div><b class="tier top"></b><b class="tier middle"></b><b class="tier bottom"></b></div>
+      </div>
+      <div id="yesArena" class="yes-arena">
+        <button id="yesButton" class="primary-button yes-button" type="button">Yes, show me! ♥</button>
+        <span>Try to catch the yes button</span>
+      </div>
+      <div id="teaseCard" class="tease-card hidden"><strong>Not so fast—you need to walk through something first.</strong><button id="startSurpriseButton" class="primary-button" type="button">Start the surprise →</button></div>
+    </section>
+
+    <section class="screen" data-screen="intro">
+      <div class="progress"><button class="home-dot" data-home type="button">♥</button><span><i style="width:10%"></i></span><small>01 / 10</small></div>
+      <p class="eyebrow">Before we begin</p>
+      <h2>A little trail of<br /><em>happy things.</em></h2>
+      <article class="bubble">There are a few tiny surprises waiting ahead. Every one of them has a piece of my heart in it.</article>
+      <div class="path-dots" aria-hidden="true">● ● ● ● ●</div>
+      <button class="primary-button" data-next="balloons" type="button">Okay, take me there →</button>
+    </section>
+
+    <section class="screen" data-screen="balloons">
+      <div class="progress"><button class="home-dot" data-home type="button">♥</button><span><i style="width:20%"></i></span><small>02 / 10</small></div>
+      <p class="eyebrow">A gentle reminder floats just for you</p>
+      <h2>Pop the balloons<br /><em>and reveal my heart.</em></h2>
+      <p class="support">Tap every balloon. Little notes are hiding inside.</p>
+      <div id="balloonMascot" class="balloon-mascot"><img id="balloonMascotGif" alt="A little bear saying hi" /></div>
+      <div id="balloonGrid" class="balloon-grid"></div>
+      <p id="balloonHint" class="tiny-note">4 balloons left to pop</p>
+      <div id="balloonExtras" class="balloon-extras hidden"></div>
+      <button id="balloonNext" class="primary-button hidden" data-next="cake" type="button">That made me smile →</button>
+    </section>
+
+    <section class="screen" data-screen="cake">
+      <div class="progress"><button class="home-dot" data-home type="button">♥</button><span><i style="width:30%"></i></span><small>03 / 10</small></div>
+      <p class="eyebrow">A birthday wish is waiting</p>
+      <h2>Make a wish,<br /><em class="nameText">my love.</em></h2>
+      <p class="support">Close your eyes, hold something sweet in your heart, and tap the cake.</p>
+      <button id="cakeButton" class="cake-button" type="button" aria-label="Make a birthday wish"><div class="cake-art"><div class="candles"><i></i><i></i><i></i><i></i><i></i></div><b class="tier top"></b><b class="tier middle"></b><b class="tier bottom"></b></div><span>Tap to make a wish</span></button>
+      <p id="wishMessage" class="magic-message">Psst… the candles are waiting for you.</p>
+      <button id="cakeNext" class="primary-button" data-next="bouquet" disabled type="button">Keep going →</button>
+    </section>
+
+    <section class="screen" data-screen="bouquet">
+      <div class="progress"><button class="home-dot" data-home type="button">♥</button><span><i style="width:40%"></i></span><small>04 / 10</small></div>
+      <p class="eyebrow">For the one who brings beauty to my world</p>
+      <h2>A little bouquet<br /><em>of reasons I love you.</em></h2>
+      <p class="support">Tap a tiny heart to uncover one reason.</p>
+      <div class="bouquet-stage"><div id="reasonButtons" class="reason-buttons"></div><img id="bouquetGif" class="media-gif hidden" alt="A flower bouquet" /><div id="bouquetFallback" class="bouquet-art"><i class="tulip one"></i><i class="tulip two"></i><i class="tulip three"></i><i class="tulip four"></i><i class="tulip five"></i><b class="bouquet-wrap"></b></div></div>
+      <p id="reasonMessage" class="reason-message">Choose a heart above the flowers.</p>
+      <button class="primary-button" data-next="letter" type="button">One more message →</button>
+    </section>
+
+    <section class="screen" data-screen="letter">
+      <div class="progress"><button class="home-dot" data-home type="button">♥</button><span><i style="width:50%"></i></span><small>05 / 10</small></div>
+      <p class="eyebrow">A letter carrying all my love</p>
+      <h2>For my favorite<br /><em>person.</em></h2>
+      <article class="letter-card"><b>♥</b><div id="letterLines"></div></article>
+      <button id="letterNext" class="primary-button" data-next="gift" disabled type="button">There is one last thing →</button>
+    </section>
+
+    <section class="screen" data-screen="gift">
+      <div class="progress"><button class="home-dot" data-home type="button">♥</button><span><i style="width:60%"></i></span><small>06 / 10</small></div>
+      <p class="eyebrow">One last thing</p>
+      <h2>A tiny token<br /><em>of my love.</em></h2>
+      <p class="support">This one needs a little tap to open.</p>
+      <button id="giftButton" class="gift-button" type="button" aria-label="Open your birthday gift"><img id="giftGif" class="media-gif hidden" alt="A gift opening" /><div id="giftFallback" class="gift-art"><i class="gift-bow"></i><i class="gift-ribbon"></i><b></b></div><span id="giftBurst" class="gift-burst hidden">♥ ✦ ★</span></button>
+      <p id="giftMessage" class="gift-message">Tap the gift, birthday girl.</p>
+      <button id="giftNext" class="primary-button" data-next="puzzle" disabled type="button">Open the next surprise →</button>
+    </section>
+
+    <section class="screen" data-screen="puzzle">
+      <div class="progress"><button class="home-dot" data-home type="button">♥</button><span><i style="width:70%"></i></span><small>07 / 10</small></div>
+      <p class="eyebrow">A small game for a very big feeling</p>
+      <h2>Put my heart<br /><em>back together.</em></h2>
+      <p class="support">Tap two pieces to swap them. Make the heart whole.</p>
+      <div id="puzzleGrid" class="puzzle-grid" aria-label="Heart puzzle"></div>
+      <p id="puzzleMessage" class="magic-message">Tap two pieces to swap them.</p>
+      <button id="puzzleNext" class="primary-button" data-next="gallery" disabled type="button">See what comes next →</button>
+    </section>
+
+    <section class="screen" data-screen="gallery">
+      <div class="progress"><button class="home-dot" data-home type="button">♥</button><span><i style="width:80%"></i></span><small>08 / 10</small></div>
+      <p class="eyebrow">The little moments I keep close</p>
+      <h2>Our favorite<br /><em>kind of memories.</em></h2>
+      <p class="support">Photos that gives a smile on my face.</p>
+      <div id="galleryGrid" class="gallery-grid"></div>
+      <button class="primary-button" data-next="songs" type="button">Play our soundtrack →</button>
+    </section>
+
+    <section class="screen" data-screen="songs">
+      <div class="progress"><button class="home-dot" data-home type="button">♥</button><span><i style="width:90%"></i></span><small>09 / 10</small></div>
+      <p class="eyebrow">A soundtrack for every soft feeling</p>
+      <h2>Press play on<br /><em>our favorite songs.</em></h2>
+      <p class="support">The songs that reminds me of you.</p>
+      <div id="songList" class="song-list"></div>
+      <button class="primary-button" data-next="video" type="button">One last premiere →</button>
+    </section>
+
+    <section class="screen" data-screen="video">
+      <div class="progress"><button class="home-dot" data-home type="button">♥</button><span><i style="width:100%"></i></span><small>10 / 10</small></div>
+      <p class="eyebrow">A movie made for one</p>
+      <h2>Press play on<br /><em>our little film.</em></h2>
+      <p class="support">An small video for you.</p>
+      <div id="videoFallback" class="video-fallback"><b>♥</b><span>Your birthday film premieres here</span></div>
+      <video id="birthdayVideo" class="birthday-video hidden" controls></video>
+      <button class="primary-button" data-next="final" type="button">See the final note →</button>
+    </section>
+
+    <section class="screen final-screen" data-screen="final">
+      <div class="final-polaroid"><b>♥</b><img id="finalGif" class="media-gif hidden" alt="A final love GIF" /><span id="finalFallback">ʕᵔᴥᵔʔ&nbsp; ♥ &nbsp;ฅ^•ﻌ•^ฅ</span><small>our very happy little story</small></div>
+      <div id="finalLines"></div>
+      <button id="homeButton" class="primary-button" data-next="home" disabled type="button">✦ Open the birthday home</button>
+    </section>
+
+    <section class="screen home-screen" data-screen="home">
+      <div class="home-heart">♥</div>
+      <p class="eyebrow">Birthday home</p>
+      <h2>Play it all<br /><em>again, <span class="nameText">my love</span>.</em></h2>
+      <p class="support">Pick any little surprise you want to revisit.</p>
+      <div id="homeCards" class="home-cards"></div>
+      <button id="restartButton" class="text-button" type="button">↻ Restart from the beginning</button>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>=
